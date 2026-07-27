@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMap – Learning Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🗺️</span>
+      <h1>Skill<span>Map</span></h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><span class="icon">🏠</span><span class="menu-text">Dashboard</span></a></li>
+      <li><a href="skills.html"><span class="icon">🎯</span><span class="menu-text">My Skills</span></a></li>
+      <li><a href="analysis.html"><span class="icon">📊</span><span class="menu-text">Skill Analysis</span></a></li>
+      <li><a href="roadmap.html" class="active"><span class="icon">🗺️</span><span class="menu-text">Learning Roadmap</span></a></li>
+      <li><a href="tasks.html"><span class="icon">✅</span><span class="menu-text">My Tasks</span></a></li>
+      <li><a href="progress.html"><span class="icon">📈</span><span class="menu-text">Progress</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+        <span class="page-title" id="pageTitle">Learning Roadmap</span>
+      </div>
+      <div class="topbar-right" style="position:relative;">
+        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
+        <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button></div><ul class="notif-list" id="notifList"><div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div></ul></div>
+        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
+        <div class="profile-dropdown" id="profileDropdown"><div class="profile-header"><div class="profile-avatar-lg">MR</div><div><div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div><div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div></div></div><ul class="profile-menu"><li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li><li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li><li onclick="window.location.href='progress.html'">📈 My Progress</li><li onclick="window.location.href='skills.html'">🎯 My Skills</li><li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li></ul></div>
+      </div>
+    </div>
+
+    <section class="section active" id="section-roadmap">
+      <div class="section-header">
+        <div>
+          <h2>🗺️ Learning Roadmap</h2>
+          <p>Your personalized step-by-step learning path</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span class="badge badge-blue">Web Dev Path</span>
+          <button class="btn btn-outline btn-sm" onclick="openModal('changePathModal')">Change Path</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div class="card-title">📍 Current Path: Full-Stack Web Dev</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:14px;">
+              <span class="badge badge-green">✅ 4 Done</span>
+              <span class="badge badge-blue">🔵 2 In Progress</span>
+              <span class="badge badge-gray">⬜ 4 Pending</span>
+            </div>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:40%"></div></div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">40% complete</p>
+          </div>
+          <div class="roadmap-timeline" id="roadmapTimeline"></div>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div class="card-title">💡 Recommended Resources</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;" id="resourceList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎯 Next Milestone</div>
+            </div>
+            <div style="background:linear-gradient(135deg,#ede9fe,#cffafe);border-radius:10px;padding:18px;text-align:center;">
+              <div style="font-size:36px;margin-bottom:8px;">🏅</div>
+              <h3 style="font-size:15px;font-weight:700;color:var(--primary-dark);">React.js Developer</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin:6px 0 14px;">Complete 2 more modules to earn this badge</p>
+              <div class="progress-bar-wrap"><div class="progress-bar" style="width:65%"></div></div>
+              <p style="font-size:11px;color:var(--text-muted);margin-top:6px;">65% complete</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="changePathModal">
+    <div class="modal">
+      <h3>🗺️ Change Learning Path</h3>
+      <p>Select a new learning path. This will update your roadmap.</p>
+      <div class="form-group">
+        <label for="newPathSelect">Available Paths</label>
+        <select id="newPathSelect">
+          <option value="web" selected>Full-Stack Web Development</option>
+          <option value="data">Data Science &amp; AI</option>
+          <option value="mobile">Mobile App Development</option>
+          <option value="cloud">Cloud Computing &amp; DevOps</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('changePathModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="changePath()">Apply Path</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="index.js"></script>
+</body>
+</html>

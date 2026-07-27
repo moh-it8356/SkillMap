@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMap – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🗺️</span>
+      <h1>Skill<span>Map</span></h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html" class="active"><span class="icon">🏠</span><span class="menu-text">Dashboard</span></a></li>
+      <li><a href="skills.html"><span class="icon">🎯</span><span class="menu-text">My Skills</span></a></li>
+      <li><a href="analysis.html"><span class="icon">📊</span><span class="menu-text">Skill Analysis</span></a></li>
+      <li><a href="roadmap.html"><span class="icon">🗺️</span><span class="menu-text">Learning Roadmap</span></a></li>
+      <li><a href="tasks.html"><span class="icon">✅</span><span class="menu-text">My Tasks</span></a></li>
+      <li><a href="progress.html"><span class="icon">📈</span><span class="menu-text">Progress</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+        <span class="page-title" id="pageTitle">Dashboard</span>
+      </div>
+      <div class="topbar-right" style="position:relative;">
+        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
+        <div class="notif-dropdown" id="notifDropdown">
+          <div class="notif-header">
+            <span>🔔 Notifications</span>
+            <button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button>
+          </div>
+          <ul class="notif-list" id="notifList">
+            <div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div>
+          </ul>
+        </div>
+        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-header">
+            <div class="profile-avatar-lg">MR</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div>
+              <div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div>
+            </div>
+          </div>
+          <ul class="profile-menu">
+            <li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li>
+            <li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li>
+            <li onclick="window.location.href='progress.html'">📈 My Progress</li>
+            <li onclick="window.location.href='skills.html'">🎯 My Skills</li>
+            <li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="section active" id="section-dashboard">
+      <div class="welcome-banner">
+        <div>
+          <h2>Welcome back, Mohit! 👋</h2>
+          <p>You have 3 tasks due today and 2 new skill recommendations waiting for you.</p>
+        </div>
+        <a href="roadmap.html" class="btn">View Roadmap →</a>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-icon blue">🎯</div>
+          <div class="stat-info">
+            <h3>12</h3>
+            <p>Skills Tracked</p>
+            <div class="stat-change">↑ +2 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-info">
+            <h3>47</h3>
+            <p>Tasks Completed</p>
+            <div class="stat-change">↑ +8 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">🏆</div>
+          <div class="stat-info">
+            <h3>68%</h3>
+            <p>Overall Progress</p>
+            <div class="stat-change">↑ +5% this month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan">⚡</div>
+          <div class="stat-info">
+            <h3>14</h3>
+            <p>Day Streak 🔥</p>
+            <div class="stat-change">Keep it up!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📋 Recent Activity</div>
+              <div class="card-subtitle">Your latest learning actions</div>
+            </div>
+          </div>
+          <ul class="activity-list">
+            <li class="activity-item"><div class="activity-dot green"></div><div><p>Completed: HTML &amp; CSS Basics module</p><span>2 hours ago</span></div></li>
+            <li class="activity-item"><div class="activity-dot"></div><div><p>Added skill: JavaScript ES6+</p><span>Yesterday</span></div></li>
+            <li class="activity-item"><div class="activity-dot amber"></div><div><p>Roadmap updated: Web Dev Path</p><span>2 days ago</span></div></li>
+            <li class="activity-item"><div class="activity-dot green"></div><div><p>Achievement unlocked: 🔥 7-Day Streak</p><span>3 days ago</span></div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📅 Today's Tasks</div>
+              <div class="card-subtitle">3 tasks remaining</div>
+            </div>
+            <a href="tasks.html" class="btn btn-sm btn-outline">View All</a>
+          </div>
+          <div class="task-mini"><div class="task-mini-checkbox done">✓</div><p class="done-text">Watch JavaScript closures video</p></div>
+          <div class="task-mini"><div class="task-mini-checkbox done">✓</div><p class="done-text">Complete CSS Flexbox practice</p></div>
+          <div class="task-mini"><div class="task-mini-checkbox"></div><p>Read React component lifecycle docs</p></div>
+          <div class="task-mini"><div class="task-mini-checkbox"></div><p>Practice 5 DSA problems on LeetCode</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📊 Skill Progress Overview</div>
+            <div class="card-subtitle">Your top 6 tracked skills</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div id="dash-skill-html"></div>
+          <div id="dash-skill-js"></div>
+          <div id="dash-skill-react"></div>
+          <div id="dash-skill-python"></div>
+          <div id="dash-skill-sql"></div>
+          <div id="dash-skill-git"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="index.js"></script>
+</body>
+</html>

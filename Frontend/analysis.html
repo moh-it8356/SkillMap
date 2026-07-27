@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillMap – Skill Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">🗺️</span>
+      <h1>Skill<span>Map</span></h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="dashboard.html"><span class="icon">🏠</span><span class="menu-text">Dashboard</span></a></li>
+      <li><a href="skills.html"><span class="icon">🎯</span><span class="menu-text">My Skills</span></a></li>
+      <li><a href="analysis.html" class="active"><span class="icon">📊</span><span class="menu-text">Skill Analysis</span></a></li>
+      <li><a href="roadmap.html"><span class="icon">🗺️</span><span class="menu-text">Learning Roadmap</span></a></li>
+      <li><a href="tasks.html"><span class="icon">✅</span><span class="menu-text">My Tasks</span></a></li>
+      <li><a href="progress.html"><span class="icon">📈</span><span class="menu-text">Progress</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">☰</button>
+        <span class="page-title" id="pageTitle">Skill Analysis</span>
+      </div>
+      <div class="topbar-right" style="position:relative;">
+        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
+        <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button></div><ul class="notif-list" id="notifList"><div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div></ul></div>
+        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
+        <div class="profile-dropdown" id="profileDropdown"><div class="profile-header"><div class="profile-avatar-lg">MR</div><div><div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div><div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div></div></div><ul class="profile-menu"><li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li><li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li><li onclick="window.location.href='progress.html'">📈 My Progress</li><li onclick="window.location.href='skills.html'">🎯 My Skills</li><li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li></ul></div>
+      </div>
+    </div>
+
+    <section class="section active" id="section-analysis">
+      <div class="section-header">
+        <div>
+          <h2>📊 Skill Analysis</h2>
+          <p>Deep insights into your skill strengths and gaps</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📈 Skill Level Distribution</div>
+              <div class="card-subtitle">Current proficiency per skill</div>
+            </div>
+          </div>
+          <div class="analysis-chart-wrap" id="barChart"></div>
+          <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px;text-align:center;font-size:12px;color:var(--text-muted);">Hover over bars to see exact values</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🍩 Skill Category Breakdown</div>
+              <div class="card-subtitle">Distribution across domains</div>
+            </div>
+          </div>
+          <div class="donut-chart">
+            <div class="donut-ring"></div>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>Web Dev (45%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Data / AI (22%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div>Tools (15%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>Soft Skills (13%)</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div>Other (5%)</div>
+            </div>
+          </div>
+          <div style="padding:0 10px;">
+            <div class="card-subtitle" style="margin-bottom:8px;">Strengths &amp; Gaps</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-green">✅ Strong: HTML/CSS</span>
+              <span class="badge badge-green">✅ Strong: Python</span>
+              <span class="badge badge-amber">⚠️ Growing: React</span>
+              <span class="badge badge-red">❌ Gap: Node.js</span>
+              <span class="badge badge-red">❌ Gap: Cloud (AWS)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🧠 Skill Proficiency Details</div>
+            <div class="card-subtitle">Detailed breakdown of all tracked skills</div>
+          </div>
+        </div>
+        <div id="analysisDetailList" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="index.js"></script>
+</body>
+</html>
