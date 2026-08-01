@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillMap – Dashboard</title>
+  <title>SkillCompass – Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
     <div class="logo">
       <span class="logo-icon">🗺️</span>
-      <h1>Skill<span>Map</span></h1>
+      <h1>Skill<span>Compass</span></h1>
     </div>
     <ul class="nav-links">
       <li><a href="dashboard.html" class="active"><span class="icon">🏠</span><span class="menu-text">Dashboard</span></a></li>
@@ -32,23 +33,13 @@
         <span class="page-title" id="pageTitle">Dashboard</span>
       </div>
       <div class="topbar-right" style="position:relative;">
-        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
-        <div class="notif-dropdown" id="notifDropdown">
-          <div class="notif-header">
-            <span>🔔 Notifications</span>
-            <button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button>
-          </div>
-          <ul class="notif-list" id="notifList">
-            <div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div>
-          </ul>
-        </div>
         <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
         <div class="profile-dropdown" id="profileDropdown">
           <div class="profile-header">
             <div class="profile-avatar-lg">MR</div>
             <div>
               <div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div>
-              <div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div>
+              <div style="font-size:12px;color:var(--text-muted);">B.Tech 2rd Year • CSE</div>
             </div>
           </div>
           <ul class="profile-menu">
@@ -65,7 +56,7 @@
     <section class="section active" id="section-dashboard">
       <div class="welcome-banner">
         <div>
-          <h2>Welcome back, Mohit! 👋</h2>
+          <h2>Welcome back, Mohit! </h2>
           <p>You have 3 tasks due today and 2 new skill recommendations waiting for you.</p>
         </div>
         <a href="roadmap.html" class="btn">View Roadmap →</a>
@@ -100,7 +91,7 @@
           <div class="stat-icon cyan">⚡</div>
           <div class="stat-info">
             <h3>14</h3>
-            <p>Day Streak 🔥</p>
+            <p>Day Streak </p>
             <div class="stat-change">Keep it up!</div>
           </div>
         </div>

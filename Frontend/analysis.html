@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillMap – Skill Analysis</title>
+  <title>SkillCompass – Skill Analysis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="analysis.css">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -32,8 +33,6 @@
         <span class="page-title" id="pageTitle">Skill Analysis</span>
       </div>
       <div class="topbar-right" style="position:relative;">
-        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
-        <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button></div><ul class="notif-list" id="notifList"><div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div></ul></div>
         <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
         <div class="profile-dropdown" id="profileDropdown"><div class="profile-header"><div class="profile-avatar-lg">MR</div><div><div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div><div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div></div></div><ul class="profile-menu"><li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li><li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li><li onclick="window.location.href='progress.html'">📈 My Progress</li><li onclick="window.location.href='skills.html'">🎯 My Skills</li><li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li></ul></div>
       </div>

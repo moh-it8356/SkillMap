@@ -15,8 +15,8 @@
   --danger: #ef4444;
   --bg: #f1f5f9;
   --card-bg: #ffffff;
-  --sidebar-bg: #1e1b4b;
-  --sidebar-text: #c7d2fe;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #64748b;
   --sidebar-active: #4f46e5;
   --text-main: #1e293b;
   --text-muted: #64748b;
@@ -49,7 +49,8 @@ body {
   transition: width var(--transition);
   z-index: 100;
   overflow: hidden;
-  box-shadow: 4px 0 20px rgba(30, 27, 75, 0.25);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.04);
+  border-right: 1px solid var(--border);
 }
 
 .sidebar.collapsed {
@@ -74,7 +75,7 @@ body {
 .logo h1 {
   font-size: 20px;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-main);
   letter-spacing: -0.5px;
   transition: opacity var(--transition);
 }
@@ -115,8 +116,8 @@ body {
 }
 
 .nav-links a:hover {
-  background: rgba(99, 102, 241, 0.18);
-  color: #fff;
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--primary);
 }
 
 .nav-links a.active {
@@ -306,9 +307,9 @@ body.collapsed .sidebar-toggle {
 }
 
 /* ==================== GRID LAYOUTS ==================== */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid-2 { cursor: pointer; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { cursor: pointer; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { cursor: pointer; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
 /* ==================== STAT CARDS ==================== */
 .stat-card {
@@ -476,8 +477,16 @@ th {
   overflow: hidden;
 }
 
+.progress-bar.blue {
+  background: linear-gradient(90deg, var(--warning), #ecaf14)
+}
+
+.progress-bar.green {
+  background: linear-gradient(90deg, var(--success), #34d399);
+}
+
 .progress-bar.amber {
-  background: linear-gradient(90deg, var(--warning), #fbbf24);
+  background: linear-gradient(90deg, var(--warning), #ecaf14);
 }
 
 .progress-bar.red {
@@ -555,188 +564,6 @@ th {
   place-items: center;
   font-weight: 700;
   flex-shrink: 0;
-}
-
-/* ==================== WELCOME + ACTIVITY ==================== */
-.welcome-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff;
-  margin-bottom: 24px;
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.18);
-}
-
-.welcome-banner h2 {
-  margin-bottom: 6px;
-  font-size: 24px;
-  color: #fff;
-}
-
-.welcome-banner p {
-  margin: 0;
-  color: rgba(255,255,255,0.9);
-}
-
-.activity-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.activity-item {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.activity-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.activity-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-top: 6px;
-  background: var(--primary);
-  flex-shrink: 0;
-}
-
-.activity-dot.green { background: var(--success); }
-.activity-dot.amber { background: var(--warning); }
-
-.activity-item p {
-  margin: 0 0 4px;
-  font-size: 13px;
-  color: var(--text-main);
-}
-
-.activity-item span {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.task-mini {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.task-mini:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.task-mini-checkbox {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.task-mini-checkbox.done {
-  background: var(--success);
-  border-color: var(--success);
-}
-
-.task-mini p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--text-main);
-}
-
-.task-mini p.done-text {
-  color: var(--text-muted);
-  text-decoration: line-through;
-}
-
-/* ==================== SKILLS ==================== */
-.skills-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.filter-btn {
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--text-main);
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: all var(--transition);
-}
-
-.filter-btn.active,
-.filter-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-.skill-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 18px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.skill-card-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
-}
-
-.skill-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.skill-card h3 {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text-main);
-}
-
-.skill-card p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.skill-level-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--text-muted);
 }
 
 /* ==================== MODALS ==================== */
@@ -817,352 +644,6 @@ input[type="range"] {
   color: #fff;
 }
 
-/* ==================== TASKS ==================== */
-.tasks-search {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-
-.search-input {
-  flex: 1;
-  min-width: 220px;
-}
-
-.task-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.task-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 16px;
-  background: #fff;
-  cursor: pointer;
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.task-item:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-
-.task-item.completed {
-  opacity: 0.82;
-  background: #f8fafc;
-}
-
-.task-checkbox {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  color: #fff;
-  flex-shrink: 0;
-}
-
-.task-item.completed .task-checkbox {
-  background: var(--success);
-  border-color: var(--success);
-}
-
-.task-body {
-  flex: 1;
-}
-
-.task-body h4 {
-  margin: 0 0 4px;
-  font-size: 14px;
-  color: var(--text-main);
-}
-
-.task-body p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.task-due {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text-muted);
-}
-
-.task-due.today { color: var(--danger); }
-.task-due.overdue { color: var(--warning); }
-.task-due.upcoming { color: var(--primary); }
-
-/* ==================== ROADMAP ==================== */
-.roadmap-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.roadmap-item {
-  position: relative;
-  padding-left: 18px;
-  border-left: 2px solid var(--border);
-}
-
-.roadmap-item::before {
-  content: '';
-  position: absolute;
-  left: -6px;
-  top: 10px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--primary);
-}
-
-.roadmap-item.active::before { background: var(--accent); }
-.roadmap-item.pending::before { background: var(--border); }
-
-.roadmap-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: var(--shadow);
-}
-
-.roadmap-card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.roadmap-card h3 {
-  margin: 0 0 6px;
-  font-size: 15px;
-  color: var(--text-main);
-}
-
-.roadmap-card p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.roadmap-resources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-/* ==================== ANALYSIS ==================== */
-.analysis-chart-wrap {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 220px;
-  padding-top: 10px;
-}
-
-.chart-bar-group {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.chart-bar {
-  width: 100%;
-  max-width: 34px;
-  background: linear-gradient(180deg, var(--primary), var(--accent));
-  border-radius: 10px 10px 4px 4px;
-  position: relative;
-  min-height: 10px;
-}
-
-.chart-bar::after {
-  content: attr(data-value) '%';
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  color: var(--text-muted);
-  opacity: 0;
-  transition: opacity var(--transition);
-}
-
-.chart-bar-group:hover .chart-bar::after {
-  opacity: 1;
-}
-
-.chart-label {
-  font-size: 10px;
-  text-align: center;
-  color: var(--text-muted);
-}
-
-.donut-chart {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: 8px 0 18px;
-}
-
-.donut-ring {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: conic-gradient(var(--primary) 45%, var(--accent) 45% 67%, var(--success) 67% 82%, var(--warning) 82% 95%, var(--border) 95% 100%);
-  position: relative;
-}
-
-.donut-ring::after {
-  content: '';
-  position: absolute;
-  inset: 28px;
-  background: #fff;
-  border-radius: 50%;
-}
-
-.donut-legend {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--text-main);
-}
-
-.legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-/* ==================== PROGRESS ==================== */
-.progress-overview {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.big-ring {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: conic-gradient(var(--primary) 0 68%, var(--border) 68% 100%);
-  display: grid;
-  place-items: center;
-}
-
-.big-ring-inner {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 10px;
-}
-
-.big-ring-inner span {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--primary);
-}
-
-.big-ring-inner p {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.weekly-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 140px;
-}
-
-.week-bar-wrap {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.week-bar {
-  width: 100%;
-  max-width: 28px;
-  border-radius: 10px 10px 4px 4px;
-  background: linear-gradient(180deg, var(--accent), var(--primary));
-}
-
-.week-label {
-  font-size: 10px;
-  color: var(--text-muted);
-}
-
-.achievement-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-}
-
-.achievement-card {
-  background: linear-gradient(135deg, #f8fafc, #eef2ff);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-  text-align: center;
-}
-
-.achievement-card h4 {
-  margin: 8px 0 4px;
-  font-size: 14px;
-  color: var(--text-main);
-}
-
-.achievement-card p {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.achievement-card.locked {
-  opacity: 0.72;
-  filter: grayscale(0.15);
-}
-
-.achievement-icon {
-  font-size: 24px;
-}
-
 /* ==================== TOASTS / EMPTY STATES ==================== */
 .toast-container {
   position: fixed;
@@ -1201,8 +682,8 @@ input[type="range"] {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { cursor: pointer; grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { cursor: pointer; grid-template-columns: 1fr 1fr; }
   .achievement-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

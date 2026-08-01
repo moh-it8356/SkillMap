@@ -1,0 +1,93 @@
+/* ==================== ANALYSIS ==================== */
+.analysis-chart-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 220px;
+  padding-top: 10px;
+}
+
+.chart-bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 34px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  border-radius: 10px 10px 4px 4px;
+  position: relative;
+  min-height: 10px;
+}
+
+.chart-bar::after {
+  content: attr(data-value) '%';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.chart-bar-group:hover .chart-bar::after {
+  opacity: 1;
+}
+
+.chart-label {
+  font-size: 10px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.donut-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 8px 0 18px;
+}
+
+.donut-ring {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) 45%, var(--accent) 45% 67%, var(--success) 67% 82%, var(--warning) 82% 95%, var(--border) 95% 100%);
+  position: relative;
+}
+
+.donut-ring::after {
+  content: '';
+  position: absolute;
+  inset: 28px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}

@@ -1,0 +1,108 @@
+/* ==================== DASHBOARD ==================== */
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.18);
+}
+
+.welcome-banner h2 {
+  margin-bottom: 6px;
+  font-size: 24px;
+  color: #fff;
+}
+
+.welcome-banner p {
+  margin: 0;
+  color: rgba(255,255,255,0.9);
+}
+
+.activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.activity-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.activity-dot.green { background: var(--success); }
+.activity-dot.amber { background: var(--warning); }
+
+.activity-item p {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.activity-item span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.task-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-mini:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.task-mini-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.task-mini-checkbox.done {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.task-mini p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.task-mini p.done-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}

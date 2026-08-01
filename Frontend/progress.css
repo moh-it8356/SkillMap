@@ -1,0 +1,102 @@
+/* ==================== PROGRESS ==================== */
+.progress-overview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.big-ring {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) 0 68%, var(--border) 68% 100%);
+  display: grid;
+  place-items: center;
+}
+
+.big-ring-inner {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.big-ring-inner span {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.big-ring-inner p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.weekly-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 140px;
+}
+
+.week-bar-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.week-bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+}
+
+.week-label {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.achievement-card {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.achievement-card h4 {
+  margin: 8px 0 4px;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+.achievement-card p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.achievement-card.locked {
+  opacity: 0.72;
+  filter: grayscale(0.15);
+}
+
+.achievement-icon {
+  font-size: 24px;
+}

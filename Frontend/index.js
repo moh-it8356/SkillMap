@@ -1,12 +1,7 @@
-/* ============================================================
-   SkillMap — index.js
-   Full frontend logic: navigation, data, rendering, modals
-   ============================================================ */
-
-// ==================== DATA ====================
+// data structures for skills, tasks, roadmap, and resources
 
 let skills = [
-  { id: 1, name: 'HTML & CSS',    category: 'web',   level: 85, icon: '🌐', color: '#ede9fe', badge: 'Advanced' },
+  { id: 1, name: 'HTML & CSS',    category: 'web',   level: 85, icon: '🌐', color: '#fef3c7', badge: 'Advanced' },
   { id: 2, name: 'JavaScript',    category: 'web',   level: 72, icon: '⚡', color: '#fef3c7', badge: 'Intermediate' },
   { id: 3, name: 'React.js',      category: 'web',   level: 55, icon: '⚛️', color: '#cffafe', badge: 'Intermediate' },
   { id: 4, name: 'Python',        category: 'data',  level: 78, icon: '🐍', color: '#d1fae5', badge: 'Intermediate' },
@@ -20,7 +15,7 @@ let skills = [
 let tasks = [
   { id: 1, name: 'Read React component lifecycle docs', desc: 'Official React docs - useEffect section', due: 'today',    completed: false },
   { id: 2, name: 'Practice 5 DSA problems on LeetCode', desc: 'Arrays and Strings chapter',              due: 'today',    completed: false },
-  { id: 3, name: 'Update GitHub portfolio with new project', desc: 'Add SkillMap project with README',   due: 'today',    completed: false },
+  { id: 3, name: 'Update GitHub portfolio with new project', desc: 'Add SkillCompass project with README',   due: 'today',    completed: false },
   { id: 4, name: 'Complete Python pandas tutorial',    desc: 'Kaggle Learn - Pandas course',              due: 'upcoming', completed: false },
   { id: 5, name: 'Watch JavaScript closures video',    desc: 'Fireship.io JS closures explained',         due: 'today',    completed: true  },
   { id: 6, name: 'Complete CSS Flexbox practice',      desc: 'Flexbox Froggy game',                       due: 'today',    completed: true  },
@@ -59,7 +54,7 @@ const weeklyData = [
   { day: 'Sun', hours: 2.0 },
 ];
 
-// ==================== NAVIGATION ====================
+// navigation and page title mapping
 
 const pageTitles = {
   dashboard: 'Dashboard',
@@ -97,7 +92,7 @@ function navigate(event, sectionId) {
   }
 }
 
-// ==================== SIDEBAR TOGGLE ====================
+// sidebar toggle 
 
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
@@ -106,7 +101,7 @@ function toggleSidebar() {
   mainContent.classList.toggle('expanded');
 }
 
-// ==================== MODAL ====================
+// modal functions
 
 function openModal(id) {
   document.getElementById(id).classList.add('open');
@@ -118,7 +113,7 @@ function closeModal(id) {
 
 
 
-// ==================== SKILL HELPERS ====================
+// skills section
 
 function getLevelLabel(level) {
   if (level >= 80) return { text: 'Advanced',     cls: 'badge-blue' };
@@ -127,12 +122,12 @@ function getLevelLabel(level) {
 }
 
 function getBarClass(level) {
-  if (level >= 80) return '';
+  if (level >= 80) return 'blue';
   if (level >= 50) return 'amber';
   return 'red';
 }
 
-// ==================== RENDER SKILLS GRID ====================
+// render skills grid
 
 function renderSkills(filter = 'all') {
   const grid = document.getElementById('skillsGrid');
@@ -156,6 +151,7 @@ function renderSkills(filter = 'all') {
   grid.innerHTML = filtered.map(skill => {
     const lbl = getLevelLabel(skill.level);
     const barCls = getBarClass(skill.level);
+    const barStyle = skill.name === 'HTML & CSS' ? 'background: linear-gradient(90deg, #fde047, #fbbf24);' : '';
     return `
       <div class="skill-card" data-category="${skill.category}" data-level="${skill.level}">
         <div class="skill-card-icon" style="background:${skill.color}">${skill.icon}</div>
@@ -166,7 +162,7 @@ function renderSkills(filter = 'all') {
         <p>${getCategoryLabel(skill.category)} • Last updated today</p>
         <div class="skill-level-label"><span>Proficiency</span><span>${skill.level}%</span></div>
         <div class="progress-bar-wrap">
-          <div class="progress-bar ${barCls}" style="width:${skill.level}%"></div>
+          <div class="progress-bar ${barCls}" style="width:${skill.level}%; ${barStyle}"></div>
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:14px;">
           <button class="btn btn-outline btn-sm" onclick="editSkillLevel(${skill.id})">✏️ Update</button>
@@ -234,7 +230,7 @@ function editSkillLevel(id) {
   renderAnalysis();
 }
 
-// ==================== DASHBOARD SKILLS ====================
+// dashboard skills (top 6)
 
 function renderDashboardSkills() {
   const ids = ['html','js','react','python','sql','git'];
@@ -254,7 +250,7 @@ function renderDashboardSkills() {
   });
 }
 
-// ==================== RENDER TASKS ====================
+// render tasks
 
 function renderTasks(filter = 'all', search = '') {
   const list = document.getElementById('taskList');
@@ -330,7 +326,7 @@ function addTask() {
   filterTasks();
 }
 
-// ==================== ROADMAP ====================
+// roadmap section
 
 function renderRoadmap() {
   const container = document.getElementById('roadmapTimeline');
@@ -377,7 +373,7 @@ function renderRoadmap() {
   }
 }
 
-// ==================== ANALYSIS ====================
+// analysis section
 
 function renderAnalysis() {
   // Bar Chart
@@ -423,7 +419,7 @@ function renderAnalysis() {
   renderMonthlyProgress();
 }
 
-// ==================== PROGRESS ====================
+// progress section
 
 function renderWeeklyBars() {
   const container = document.getElementById('weeklyBars');
@@ -478,7 +474,7 @@ function toggleMiniTask(el) {
   }
 }
 
-// ==================== NEW UI INTERACTIONS ====================
+// =new notification and profile dropdowns
 
 function toggleNotifDropdown() {
   const notif = document.getElementById('notifDropdown');
@@ -524,10 +520,9 @@ function changePath() {
   closeModal('changePathModal');
   showProfileToast('✅ Roadmap updated to ' + pathName);
   
-  // Here we would typically update the roadmap items and re-render
 }
 
-// ==================== INIT ====================
+// init
 
 function init() {
   renderSkills('all');
