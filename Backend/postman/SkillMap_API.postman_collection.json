@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "SkillMap API Collection",
+    "description": "Comprehensive Postman Collection for SkillMap Full-Stack Platform APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api", "type": "string" },
+    { "key": "token", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login - Alex Rivera",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@skillmap.dev\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Login - Mohit R",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"mohit@skillmap.dev\",\n  \"password\": \"Password123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skills & Checklist",
+      "item": [
+        {
+          "name": "Get Master Skill Catalog",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/skills/catalog", "host": ["{{baseUrl}}"], "path": ["skills", "catalog"] }
+          }
+        },
+        {
+          "name": "Get User Assessed Skills",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/skills/user", "host": ["{{baseUrl}}"], "path": ["skills", "user"] }
+          }
+        },
+        {
+          "name": "Get Skill Checklist Milestones",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/skills/JavaScript/checklist", "host": ["{{baseUrl}}"], "path": ["skills", "JavaScript", "checklist"] }
+          }
+        },
+        {
+          "name": "Update Skill Checklist",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completedItemIds\": [1, 2, 3, 4]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/skills/JavaScript/checklist", "host": ["{{baseUrl}}"], "path": ["skills", "JavaScript", "checklist"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks & Real-Time Progress",
+      "item": [
+        {
+          "name": "Get Tasks & Real-Time Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] }
+          }
+        },
+        {
+          "name": "Create Learning Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Practice Dynamic Programming on LeetCode\",\n  \"description\": \"Knapsack and LCS variations\",\n  \"due\": \"today\",\n  \"priority\": \"high\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/tasks", "host": ["{{baseUrl}}"], "path": ["tasks"] }
+          }
+        },
+        {
+          "name": "Toggle Task Completion",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/tasks/1/toggle", "host": ["{{baseUrl}}"], "path": ["tasks", "1", "toggle"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roadmaps & Career Gap",
+      "item": [
+        {
+          "name": "Get Active Roadmap",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/roadmap", "host": ["{{baseUrl}}"], "path": ["roadmap"] }
+          }
+        },
+        {
+          "name": "Generate Roadmap",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobRoleId\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/roadmap/generate", "host": ["{{baseUrl}}"], "path": ["roadmap", "generate"] }
+          }
+        },
+        {
+          "name": "Get Skill Gap Analysis",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/skill-gap/1", "host": ["{{baseUrl}}"], "path": ["skill-gap", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Metrics",
+      "item": [
+        {
+          "name": "Get Consolidated Dashboard Data",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard", "host": ["{{baseUrl}}"], "path": ["dashboard"] }
+          }
+        },
+        {
+          "name": "Get Job Readiness Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/readiness", "host": ["{{baseUrl}}"], "path": ["readiness"] }
+          }
+        },
+        {
+          "name": "Simulate Career Progression",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/simulator?hoursPerWeek=20", "host": ["{{baseUrl}}"], "path": ["simulator"], "query": [{ "key": "hoursPerWeek", "value": "20" }] }
+          }
+        }
+      ]
+    }
+  ]
+}

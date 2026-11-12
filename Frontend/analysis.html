@@ -3,12 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillCompass – Skill Analysis</title>
+  <title>SkillMap – Skill Analysis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="analysis.css">
+  <style>
+    .role-select-box {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .role-select-box select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: white;
+      outline: none;
+    }
+    .analysis-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+      padding-bottom: 2px;
+    }
+    .analysis-tab-btn {
+      padding: 10px 18px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .analysis-tab-btn.active {
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      background: rgba(79, 70, 229, 0.05);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dropzone {
+      border: 2px dashed var(--primary-light);
+      background: rgba(79, 70, 229, 0.02);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .dropzone:hover {
+      background: rgba(79, 70, 229, 0.06);
+      border-color: var(--primary);
+    }
+  </style>
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -24,6 +92,12 @@
       <li><a href="tasks.html"><span class="icon">✅</span><span class="menu-text">My Tasks</span></a></li>
       <li><a href="progress.html"><span class="icon">📈</span><span class="menu-text">Progress</span></a></li>
     </ul>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout-btn" onclick="handleLogout()" title="Logout of SkillMap">
+        <span class="icon">🚪</span>
+        <span class="menu-text">Logout</span>
+      </button>
+    </div>
   </aside>
 
   <main class="main-content" id="mainContent">
@@ -33,69 +107,155 @@
         <span class="page-title" id="pageTitle">Skill Analysis</span>
       </div>
       <div class="topbar-right" style="position:relative;">
-        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
-        <div class="profile-dropdown" id="profileDropdown"><div class="profile-header"><div class="profile-avatar-lg">MR</div><div><div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div><div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div></div></div><ul class="profile-menu"><li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li><li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li><li onclick="window.location.href='progress.html'">📈 My Progress</li><li onclick="window.location.href='skills.html'">🎯 My Skills</li><li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li></ul></div>
+        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">--</div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-header">
+            <div class="profile-avatar-lg" id="profileMenuAvatar">--</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);" id="profileMenuName">Student</div>
+              <div style="font-size:12px;color:var(--text-muted);" id="profileMenuSub">Student Account</div>
+            </div>
+          </div>
+          <ul class="profile-menu">
+            <li onclick="openProfileModal()">👤 My Profile</li>
+            <li onclick="openSettingsModal()">⚙️ Settings & Password</li>
+            <li onclick="window.location.href='dashboard.html'">🏠 Dashboard</li>
+            <li onclick="window.location.href='progress.html'">📈 My Progress</li>
+            <li onclick="window.location.href='skills.html'">🎯 My Skills</li>
+            <li onclick="window.location.href='tasks.html'">✅ My Tasks</li>
+            <li onclick="handleLogout()" style="color:#dc2626;font-weight:700;border-top:1px solid #f1f5f9;margin-top:6px;padding-top:10px;cursor:pointer;">🚪 Logout</li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <section class="section active" id="section-analysis">
       <div class="section-header">
         <div>
-          <h2>📊 Skill Analysis</h2>
-          <p>Deep insights into your skill strengths and gaps</p>
+          <h2>📊 Skill Analysis & Career Readiness</h2>
+          <p>Deep insights into your skill strengths, role readiness, job match & resume alignment</p>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:24px;">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">📈 Skill Level Distribution</div>
-              <div class="card-subtitle">Current proficiency per skill</div>
+      <!-- Navigation Tabs for Analysis Modes -->
+      <div class="analysis-tabs">
+        <button class="analysis-tab-btn active" onclick="switchAnalysisTab('overview')">📈 Overview & Distribution</button>
+        <button class="analysis-tab-btn" onclick="switchAnalysisTab('roleGap')">🎯 Job Role Gap Analysis</button>
+        <button class="analysis-tab-btn" onclick="switchAnalysisTab('jdAnalysis')">📄 Job Description Analyzer</button>
+        <button class="analysis-tab-btn" onclick="switchAnalysisTab('resumeAnalysis')">📑 Resume Analyzer</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW & DISTRIBUTION -->
+      <div id="tab-overview" class="tab-content active">
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">📈 Skill Level Distribution</div>
+                <div class="card-subtitle">Current proficiency per skill</div>
+              </div>
+            </div>
+            <div class="analysis-chart-wrap" id="barChart"></div>
+            <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px;text-align:center;font-size:12px;color:var(--text-muted);">Hover over bars to see exact values</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🍩 Skill Category Breakdown</div>
+                <div class="card-subtitle">Distribution across domains</div>
+              </div>
+            </div>
+            <div class="donut-chart">
+              <div class="donut-ring" id="donutRing"></div>
+              <div class="donut-legend" id="donutLegend"></div>
+            </div>
+            <div style="padding:0 10px;">
+              <div class="card-subtitle" style="margin-bottom:8px;">Tracked Strengths & Focus Areas</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="overviewBadges"></div>
             </div>
           </div>
-          <div class="analysis-chart-wrap" id="barChart"></div>
-          <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px;text-align:center;font-size:12px;color:var(--text-muted);">Hover over bars to see exact values</div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">🍩 Skill Category Breakdown</div>
-              <div class="card-subtitle">Distribution across domains</div>
+              <div class="card-title">🧠 Skill Proficiency Details</div>
+              <div class="card-subtitle">Detailed breakdown of all your tracked skills from the database</div>
             </div>
           </div>
-          <div class="donut-chart">
-            <div class="donut-ring"></div>
-            <div class="donut-legend">
-              <div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>Web Dev (45%)</div>
-              <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Data / AI (22%)</div>
-              <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div>Tools (15%)</div>
-              <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>Soft Skills (13%)</div>
-              <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div>Other (5%)</div>
+          <div id="analysisDetailList" style="display:flex;flex-direction:column;gap:16px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: JOB ROLE GAP ANALYSIS -->
+      <div id="tab-roleGap" class="tab-content">
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
+            <div>
+              <div class="card-title">🎯 Career Role Gap Analysis</div>
+              <div class="card-subtitle">Compare your current skills directly with real industry job requirements</div>
+            </div>
+            <div class="role-select-box">
+              <label for="targetRoleSelect" style="font-size:13px;font-weight:700;color:var(--text-main);">Target Job Role:</label>
+              <select id="targetRoleSelect" onchange="onRoleSelectChange(this.value)">
+                <option value="">Loading job roles...</option>
+              </select>
             </div>
           </div>
-          <div style="padding:0 10px;">
-            <div class="card-subtitle" style="margin-bottom:8px;">Strengths &amp; Gaps</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <span class="badge badge-green">✅ Strong: HTML/CSS</span>
-              <span class="badge badge-green">✅ Strong: Python</span>
-              <span class="badge badge-amber">⚠️ Growing: React</span>
-              <span class="badge badge-red">❌ Gap: Node.js</span>
-              <span class="badge badge-red">❌ Gap: Cloud (AWS)</span>
+
+          <div id="roleGapContainer" style="padding-top: 10px;">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">
+              Select a job role above to calculate your personalized skill gap analysis.
             </div>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">🧠 Skill Proficiency Details</div>
-            <div class="card-subtitle">Detailed breakdown of all tracked skills</div>
+      <!-- TAB 3: JOB DESCRIPTION ANALYZER -->
+      <div id="tab-jdAnalysis" class="tab-content">
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📄 Paste Job Description</div>
+              <div class="card-subtitle">Extract required skills from any job posting and match against your profile</div>
+            </div>
           </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <textarea id="jdInput" rows="6" placeholder="Paste the job description or requirements section here (e.g. from LinkedIn, Indeed, Internshala)..." style="width:100%;padding:14px;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:14px;outline:none;resize:vertical;"></textarea>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary" id="btnAnalyzeJD" onclick="handleAnalyzeJD()">🔍 Analyze Job Description</button>
+            </div>
+          </div>
+
+          <div id="jdResultContainer" style="margin-top: 24px; display: none;"></div>
         </div>
-        <div id="analysisDetailList" style="display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+
+      <!-- TAB 4: RESUME ANALYZER -->
+      <div id="tab-resumeAnalysis" class="tab-content">
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📑 Upload Resume for Skill Verification</div>
+              <div class="card-subtitle">Extract skills from your PDF or DOCX resume and compare against career requirements</div>
+            </div>
+          </div>
+
+          <div class="dropzone" onclick="document.getElementById('resumeFileInput').click()">
+            <div style="font-size: 40px; margin-bottom: 10px;">📄</div>
+            <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">Click or Drag & Drop your Resume</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Supports PDF and DOCX documents (Up to 5MB)</p>
+            <input type="file" id="resumeFileInput" accept=".pdf,.docx,.doc" style="display: none;" onchange="onResumeFileSelected(this)">
+            <span class="btn btn-outline btn-sm" id="resumeFileLabel">Choose File</span>
+          </div>
+
+          <div style="margin-top: 16px; display: flex; justify-content: flex-end;">
+            <button class="btn btn-primary" id="btnUploadResume" onclick="handleUploadResume()" disabled>🚀 Upload & Analyze Resume</button>
+          </div>
+
+          <div id="resumeResultContainer" style="margin-top: 24px; display: none;"></div>
+        </div>
       </div>
     </section>
   </main>

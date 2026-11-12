@@ -24,6 +24,12 @@
       <li><a href="tasks.html"><span class="icon">✅</span><span class="menu-text">My Tasks</span></a></li>
       <li><a href="progress.html"><span class="icon">📈</span><span class="menu-text">Progress</span></a></li>
     </ul>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout-btn" onclick="handleLogout()" title="Logout of SkillMap">
+        <span class="icon">🚪</span>
+        <span class="menu-text">Logout</span>
+      </button>
+    </div>
   </aside>
 
   <main class="main-content" id="mainContent">
@@ -33,10 +39,25 @@
         <span class="page-title" id="pageTitle">My Skills</span>
       </div>
       <div class="topbar-right" style="position:relative;">
-        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
-        <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button></div><ul class="notif-list" id="notifList"><div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div></ul></div>
-        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
-        <div class="profile-dropdown" id="profileDropdown"><div class="profile-header"><div class="profile-avatar-lg">MR</div><div><div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div><div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div></div></div><ul class="profile-menu"><li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li><li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li><li onclick="window.location.href='progress.html'">📈 My Progress</li><li onclick="window.location.href='skills.html'">🎯 My Skills</li><li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li></ul></div>
+        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">--</div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-header">
+            <div class="profile-avatar-lg" id="profileMenuAvatar">--</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);" id="profileMenuName">Student</div>
+              <div style="font-size:12px;color:var(--text-muted);" id="profileMenuSub">Student Account</div>
+            </div>
+          </div>
+          <ul class="profile-menu">
+            <li onclick="openProfileModal()">👤 My Profile</li>
+            <li onclick="openSettingsModal()">⚙️ Settings & Password</li>
+            <li onclick="window.location.href='dashboard.html'">🏠 Dashboard</li>
+            <li onclick="window.location.href='progress.html'">📈 My Progress</li>
+            <li onclick="window.location.href='skills.html'">🎯 My Skills</li>
+            <li onclick="window.location.href='tasks.html'">✅ My Tasks</li>
+            <li onclick="handleLogout()" style="color:#dc2626;font-weight:700;border-top:1px solid #f1f5f9;margin-top:6px;padding-top:10px;cursor:pointer;">🚪 Logout</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -91,6 +112,77 @@
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('addSkillModal')">Cancel</button>
         <button class="btn btn-primary" onclick="addSkill()">Add Skill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Checklist Modal -->
+  <div class="checklist-modal-overlay" id="skillChecklistModal" role="dialog" aria-modal="true" aria-labelledby="checklistSkillName">
+    <div class="modal checklist-modal">
+      <div class="checklist-header">
+        <div class="checklist-title-wrap">
+          <span class="checklist-badge-cat" id="checklistSkillCategory">Web Dev</span>
+          <h2 id="checklistSkillName">Skill Milestones</h2>
+          <p class="checklist-subtitle">Select the milestones you've mastered to calculate your proficiency.</p>
+        </div>
+        <button class="checklist-close-btn" onclick="closeSkillChecklist()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="checklist-stats-bar">
+        <div class="checklist-stat-box">
+          <span class="stat-caption">Milestones Completed</span>
+          <div class="stat-value" id="checklistCompletedRatio">0 / 0</div>
+        </div>
+        <div class="checklist-stat-box">
+          <span class="stat-caption">Proficiency Score</span>
+          <div class="stat-value highlight" id="checklistProficiencyText">0%</div>
+        </div>
+        <div class="checklist-stat-box">
+          <span class="stat-caption">Current Level</span>
+          <div id="checklistLevelBadgeWrap">
+            <span class="badge badge-red" id="checklistLevelBadge">Beginner</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="checklist-progress-wrap">
+        <div class="progress-bar-wrap" style="height: 10px; border-radius: 999px;">
+          <div class="progress-bar red" id="checklistProgressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="checklist-scroll-area">
+        <div class="checklist-section-title">
+          <span>Your Learning Milestones</span>
+          <span id="checklistCountBadge" style="font-size: 11px; color: #94a3b8; font-weight: normal;"></span>
+        </div>
+        <div id="checklistItemsList" class="checklist-items-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="checklist-footer">
+        <div class="checklist-footer-status" id="checklistUnsavedHint">
+          <span>● Select milestones to update proficiency</span>
+        </div>
+        <div class="checklist-footer-actions">
+          <button class="btn btn-outline" id="checklistCancelBtn" onclick="closeSkillChecklist()">Cancel</button>
+          <button class="btn btn-primary" id="checklistSaveBtn" onclick="saveSkillChecklist()">
+            <span class="btn-text">Save Changes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Remove Skill Confirmation Modal -->
+  <div class="modal-overlay" id="removeSkillModal">
+    <div class="modal" style="max-width: 420px;">
+      <h3 style="color:#ef4444;">🗑️ Remove Skill</h3>
+      <p id="removeSkillModalText">Are you sure you want to remove this skill from your tracked skills?</p>
+      <div class="modal-footer" style="margin-top:20px;">
+        <button class="btn btn-outline" onclick="closeModal('removeSkillModal')">Cancel</button>
+        <button class="btn btn-sm" style="background:#dc2626;color:#fff;border:none;padding:8px 16px;border-radius:8px;" id="confirmRemoveSkillBtn">Remove</button>
       </div>
     </div>
   </div>

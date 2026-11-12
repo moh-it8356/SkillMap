@@ -24,6 +24,12 @@
       <li><a href="tasks.html"><span class="icon">✅</span><span class="menu-text">My Tasks</span></a></li>
       <li><a href="progress.html"><span class="icon">📈</span><span class="menu-text">Progress</span></a></li>
     </ul>
+    <div class="sidebar-footer">
+      <button class="sidebar-logout-btn" onclick="handleLogout()" title="Logout of SkillMap">
+        <span class="icon">🚪</span>
+        <span class="menu-text">Logout</span>
+      </button>
+    </div>
   </aside>
 
   <main class="main-content" id="mainContent">
@@ -33,10 +39,25 @@
         <span class="page-title" id="pageTitle">Learning Roadmap</span>
       </div>
       <div class="topbar-right" style="position:relative;">
-        <button class="notif-btn" title="Notifications" onclick="toggleNotifDropdown()" id="notifBtn">🔔<span class="notif-badge" id="notifBadge" style="display:none;"></span></button>
-        <div class="notif-dropdown" id="notifDropdown"><div class="notif-header"><span>🔔 Notifications</span><button onclick="clearNotifications()" style="font-size:11px;background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Clear All</button></div><ul class="notif-list" id="notifList"><div style="text-align:center;padding:20px;color:var(--text-muted);">All caught up! 🎉</div></ul></div>
-        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">MR</div>
-        <div class="profile-dropdown" id="profileDropdown"><div class="profile-header"><div class="profile-avatar-lg">MR</div><div><div style="font-size:14px;font-weight:700;color:var(--text-main);">Mohit R</div><div style="font-size:12px;color:var(--text-muted);">B.Tech 3rd Year • CSE</div></div></div><ul class="profile-menu"><li onclick="showProfileToast('👤 Profile page coming soon!')">👤 My Profile</li><li onclick="showProfileToast('⚙️ Settings coming soon!')">⚙️ Settings</li><li onclick="window.location.href='progress.html'">📈 My Progress</li><li onclick="window.location.href='skills.html'">🎯 My Skills</li><li onclick="showProfileToast('🚪 Logout requires backend — not connected yet.')">🚪 Logout</li></ul></div>
+        <div class="user-avatar" title="Profile" id="avatarBtn" onclick="toggleProfileDropdown()">--</div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-header">
+            <div class="profile-avatar-lg" id="profileMenuAvatar">--</div>
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-main);" id="profileMenuName">Student</div>
+              <div style="font-size:12px;color:var(--text-muted);" id="profileMenuSub">Student Account</div>
+            </div>
+          </div>
+          <ul class="profile-menu">
+            <li onclick="openProfileModal()">👤 My Profile</li>
+            <li onclick="openSettingsModal()">⚙️ Settings & Password</li>
+            <li onclick="window.location.href='dashboard.html'">🏠 Dashboard</li>
+            <li onclick="window.location.href='progress.html'">📈 My Progress</li>
+            <li onclick="window.location.href='skills.html'">🎯 My Skills</li>
+            <li onclick="window.location.href='tasks.html'">✅ My Tasks</li>
+            <li onclick="handleLogout()" style="color:#dc2626;font-weight:700;border-top:1px solid #f1f5f9;margin-top:6px;padding-top:10px;cursor:pointer;">🚪 Logout</li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -47,7 +68,7 @@
           <p>Your personalized step-by-step learning path</p>
         </div>
         <div style="display:flex;gap:8px;">
-          <span class="badge badge-blue">Web Dev Path</span>
+          <span class="badge badge-blue" id="roadmapPathBadge">Roadmap</span>
           <button class="btn btn-outline btn-sm" onclick="openModal('changePathModal')">Change Path</button>
         </div>
       </div>
@@ -56,15 +77,17 @@
         <div>
           <div class="card" style="margin-bottom:20px;">
             <div class="card-header">
-              <div class="card-title">📍 Current Path: Full-Stack Web Dev</div>
+              <div class="card-title" id="roadmapPathTitle">📍 Current Path: Loading Roadmap...</div>
             </div>
-            <div style="display:flex;gap:10px;margin-bottom:14px;">
-              <span class="badge badge-green">✅ 4 Done</span>
-              <span class="badge badge-blue">🔵 2 In Progress</span>
-              <span class="badge badge-gray">⬜ 4 Pending</span>
+            <div style="display:flex;gap:10px;margin-bottom:14px;" id="roadmapBadges">
+              <span class="badge badge-green" id="rmDoneBadge">✅ 0 Done</span>
+              <span class="badge badge-gray" id="rmPendingBadge">⬜ 0 Pending</span>
             </div>
-            <div class="progress-bar-wrap"><div class="progress-bar" style="width:40%"></div></div>
-            <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">40% complete</p>
+            <div class="progress-bar-wrap" style="height:10px;"><div class="progress-bar" id="roadmapProgressBar" style="width:0%"></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <p style="font-size:13px;font-weight:700;color:var(--primary);" id="roadmapProgressText">0% Complete</p>
+              <p style="font-size:12px;color:var(--text-muted);" id="roadmapTaskRatioText">0 / 0 tasks completed</p>
+            </div>
           </div>
           <div class="roadmap-timeline" id="roadmapTimeline"></div>
         </div>
