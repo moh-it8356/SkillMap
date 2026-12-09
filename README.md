@@ -69,45 +69,91 @@ Students preparing for software engineering and data roles often struggle to tra
 
 ```text
 SkillMap/
-├── Backend/
+├── backend/
 │   ├── src/
 │   │   ├── config/
-│   │   │   ├── db.js                  # Database connection pool & transaction helper (SQLite & PostgreSQL)
-│   │   │   └── env.js                 # Environment configuration loader
-│   │   ├── controllers/               # Thin request controllers (15 domain controllers)
+│   │   │   ├── db.js                 # Database connection pool & transaction helper (SQLite & PostgreSQL)
+│   │   │   └── env.js                # Environment configuration loader
+│   │   ├── controllers/              # Thin request controllers
+│   │   │   ├── authController.js
+│   │   │   ├── studentController.js
+│   │   │   ├── skillController.js
+│   │   │   ├── skillGapController.js
+│   │   │   ├── careerController.js
+│   │   │   ├── roadmapController.js
+│   │   │   ├── taskController.js
+│   │   │   ├── verificationController.js
+│   │   │   ├── jobController.js
+│   │   │   ├── resumeController.js
+│   │   │   ├── readinessController.js
+│   │   │   ├── simulatorController.js
+│   │   │   ├── projectController.js
+│   │   │   ├── skillDecayController.js
+│   │   │   └── dashboardController.js
 │   │   ├── middleware/
 │   │   │   ├── authMiddleware.js      # JWT verification & RBAC authorizeRoles
-│   │   │   ├── errorMiddleware.js     # Centralized error & 404 handlers
+│   │   │   ├── errorMiddleware.js     # Centralized error handler & 404 handler
 │   │   │   ├── rateLimitMiddleware.js # API & auth rate limiters
 │   │   │   └── validationMiddleware.js# Request schema validator wrapper
-│   │   ├── routes/                    # Modular Express routers + master index.js
-│   │   ├── services/                  # Core domain business logic (16 services)
+│   │   ├── routes/                   # Modular Express routers
+│   │   │   ├── authRoutes.js
+│   │   │   ├── studentRoutes.js
+│   │   │   ├── skillRoutes.js
+│   │   │   ├── adminRoutes.js
+│   │   │   ├── skillGapRoutes.js
+│   │   │   ├── careerRoutes.js
+│   │   │   ├── roadmapRoutes.js
+│   │   │   ├── taskRoutes.js
+│   │   │   ├── verificationRoutes.js
+│   │   │   ├── jobRoutes.js
+│   │   │   ├── resumeRoutes.js
+│   │   │   ├── readinessRoutes.js
+│   │   │   ├── simulatorRoutes.js
+│   │   │   ├── projectRoutes.js
+│   │   │   ├── skillDecayRoutes.js
+│   │   │   ├── dashboardRoutes.js
+│   │   │   └── index.js              # Master API router
+│   │   ├── services/                 # Core domain business logic
+│   │   │   ├── authService.js
+│   │   │   ├── studentService.js
+│   │   │   ├── skillService.js
+│   │   │   ├── skillGapService.js
+│   │   │   ├── careerService.js
+│   │   │   ├── roadmapService.js
+│   │   │   ├── taskService.js
+│   │   │   ├── verificationService.js
+│   │   │   ├── jobAnalysisService.js
+│   │   │   ├── resumeAnalysisService.js
+│   │   │   ├── readinessService.js
+│   │   │   ├── simulatorService.js
+│   │   │   ├── jobMatchingService.js
+│   │   │   ├── projectService.js
+│   │   │   ├── skillDecayService.js
+│   │   │   └── dashboardService.js
 │   │   ├── utils/
-│   │   │   ├── apiResponse.js         # Standardized JSON response envelope
+│   │   │   ├── apiResponse.js        # Standardized JSON response envelope
 │   │   │   ├── normalizer.js         # Canonical skill naming & fuzzy matcher
-│   │   │   └── tokenUtils.js          # JWT signing & decoding
-│   │   ├── validators/                # Input validation functions
-│   │   ├── app.js                     # Express app with Helmet, CORS, parser
-│   │   └── server.js                  # Server listener with graceful shutdown
+│   │   │   └── tokenUtils.js         # JWT signing & decoding
+│   │   ├── validators/               # Input validation functions
+│   │   ├── app.js                    # Express app with Helmet, CORS, parser
+│   │   └── server.js                 # Server listener with graceful shutdown
 │   ├── migrations/
-│   │   ├── 001_initial_schema.sql     # Complete Relational DDL schema
-│   │   └── migrate.js                 # Migration runner
+│   │   ├── 001_initial_schema.sql    # Complete Relational DDL schema
+│   │   └── migrate.js                # Migration runner
 │   ├── seeds/
-│   │   └── seed.js                    # Realistic database seed runner
+│   │   └── seed.js                   # Realistic database seed runner
 │   ├── tests/
-│   │   └── runTests.js                # 48-scenario end-to-end automated test suite
+│   │   └── runTests.js               # 48-scenario end-to-end automated test suite
 │   ├── docs/
 │   │   └── API_DOCUMENTATION.md      # Complete API Reference
 │   ├── postman/
-│   │   └── SkillMap_API.postman_collection.json
+│   │   └── SkillMap_API.postman_collection.json # Ready-to-import collection
 │   ├── .env.example
+│   ├── .env
 │   ├── package.json
 │   └── README.md
-├── Frontend/
-│   ├── api.js                         # Integrated REST API client layer
-│   ├── index.js                       # UI data connector & dynamic rendering
-│   └── *.html / *.css                 # Preserved frontend pages & styling
-├── assets/
-│   └── banner.svg                     # Animated SVG hero banner
-├── LICENSE                            # MIT License
+├── Frontend/                         # Preserved visual styling and UI structure
+│   ├── api.js                        # Integrated REST API client layer
+│   ├── index.js                      # UI data connector & dynamic rendering
+│   └── *.html / *.css                # Preserved frontend pages
 └── README.md
