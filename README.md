@@ -1,12 +1,73 @@
-# 🗺️ SkillMap — Career Readiness & Skill Gap Analysis Platform
+<div align="center">
+  <img src="assets/banner.svg" alt="SkillMap Animated Banner" width="100%" />
 
-SkillMap is an enterprise-grade full-stack web application designed for college students and fresh graduates. It helps students identify the exact technical skills required for their desired career roles, assess their proficiency across 465 curated milestones, compute mathematical skill gaps against industry benchmarks, generate personalized step-by-step learning roadmaps, track real-time task progress, analyze real job descriptions, and evaluate resumes.
+  <br />
+
+  ![GitHub stars](https://img.shields.io/github/stars/moh-it8356/SkillMap?style=for-the-badge&color=0284c7)
+  ![GitHub forks](https://img.shields.io/github/forks/moh-it8356/SkillMap?style=for-the-badge&color=4f46e5)
+  ![License](https://img.shields.io/github/license/moh-it8356/SkillMap?style=for-the-badge&color=10b981)
+  ![GitHub last commit](https://img.shields.io/github/last-commit/moh-it8356/SkillMap?style=for-the-badge&color=6366f1)
+
+  ![JavaScript](https://img.shields.io/badge/JavaScript-80%25-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+  ![HTML5](https://img.shields.io/badge/HTML5-13%25-E34F26?style=flat-square&logo=html5&logoColor=white)
+  ![CSS3](https://img.shields.io/badge/CSS3-7%25-1572B6?style=flat-square&logo=css3&logoColor=white)
+  ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
+</div>
+
+---
+
+### 🚀 Bridge the Gap Between Academic Learning and Industry Readiness
+
+**SkillMap** is an enterprise-grade full-stack web application designed for college students and fresh graduates. It helps students identify the exact technical skills required for their target career roles, benchmark proficiency across **465 curated milestones**, compute mathematical skill gaps against industry benchmarks, generate personalized step-by-step learning roadmaps, analyze real job descriptions, and evaluate resumes.
+
+> [!TIP]
+> **One-Command Database & Demo Setup:** Run `npm run setup` inside `Backend/` to initialize all relational tables and seed **75 skills**, **465 milestones**, job roles, and 1-click demo student profiles automatically.
+
+---
+
+## 🧭 Quick Navigation
+
+- [Why SkillMap?](#-why-skillmap)
+- [Core Platform Capabilities](#-core-platform-capabilities)
+- [Architecture & Project Structure](#-architecture--project-structure)
+- [Quick Start Guide](#-quick-start-guide)
+- [Demo Accounts](#-demo-accounts)
+- [Mathematical Formulas & Tiers](#-mathematical-formulas--tiers)
+- [Star History](#-star-history)
+
+---
+
+## 💡 Why SkillMap?
+
+Students preparing for software engineering and data roles often struggle to translate broad job descriptions into actionable daily study plans. SkillMap turns career preparation into measurable progress:
+
+- **Evidence-Based Skill Assessment:** Replaces subjective self-rating sliders with **465 concrete technical milestones** across **75 industry skills**.
+- **Mathematical Gap Detection:** Compares current verified skill levels against role-specific industry benchmarks to highlight exact focus areas.
+- **Real-Time Progress Synchronization:** Every completed roadmap or to-do task dynamically recalculates readiness scores, dashboard rings, and stats without page reloads.
+- **JD & Resume Intelligence:** Evaluates resumes and parses real job descriptions using canonical skill normalization and fuzzy matching.
+- **Production-Ready Backend:** Built with modular Express routers, JWT + RBAC authentication, rate limiting, SQLite/PostgreSQL support, and a **48-scenario automated test suite**.
+
+---
+
+## ✨ Core Platform Capabilities
+
+| Module | Key Services | Functionality |
+| :--- | :--- | :--- |
+| **Skill & Milestone Engine** | `skillService.js`, `verificationService.js` | Tracks 75 technical skills and 465 interactive milestones with Beginner, Intermediate, and Advanced tiers |
+| **Skill Gap & Readiness** | `skillGapService.js`, `readinessService.js` | Computes role-based skill deficits, readiness scores, and skill decay tracking (`skillDecayService.js`) |
+| **Personalized Roadmaps** | `roadmapService.js`, `taskService.js` | Generates step-by-step learning paths and syncs real-time task completion percentages |
+| **JD & Resume Analyzer** | `jobAnalysisService.js`, `resumeAnalysisService.js` | Extracts required skills from job descriptions, matches roles (`jobMatchingService.js`), and scores resumes |
+| **Career Simulator** | `simulatorService.js`, `careerService.js` | Models career trajectories, role transitions, and project recommendations (`projectService.js`) |
+| **Security & Testing** | `authMiddleware.js`, `runTests.js` | JWT auth, role-based access control, rate limiting, and 48 end-to-end automated test scenarios |
 
 ---
 
 ## 🏗️ Architecture & Project Structure
 
-```
+<details>
+<summary><strong>Click to expand full directory tree</strong></summary>
+
+```text
 SkillMap/
 ├── backend/
 │   ├── src/
@@ -96,79 +157,3 @@ SkillMap/
 │   ├── index.js                      # UI data connector & dynamic rendering
 │   └── *.html / *.css                # Preserved frontend pages
 └── README.md
-```
-
----
-
-## ⚡ Quick Start Guide
-
-### 1. Installation
-Navigate to the `Backend` directory:
-```bash
-cd Backend
-npm install
-```
-
-### 2. Database Migration & Seeding
-Initialize the database tables and seed industry data (75 skills, 465 curated milestones, job roles, and demo student profiles):
-```bash
-# Run migrations (creates tables & indexes)
-npm run migrate
-
-# Seed data (populates demo accounts with tasks, roadmaps, and skills)
-npm run seed
-
-# Or run both in one command:
-npm run setup
-```
-
-### 3. Run the Automated Tests (48 Test Scenarios)
-Verify 100% of the platform services, mathematical progress tracking, and security controls:
-```bash
-npm test
-```
-
-### 4. Start the Application
-```bash
-npm run dev
-# or
-npm start
-```
-
-Open your browser:
-- 🌐 **Web Application**: [http://localhost:3000/](http://localhost:3000/)
-- 🔌 **API Base**: [http://localhost:3000/api](http://localhost:3000/api)
-
----
-
-## 🔑 Demo Accounts (Password: `Password123`)
-
-On the login page ([http://localhost:3000/index.html](http://localhost:3000/index.html)), you can use the **1-Click Quick Demo Login** buttons:
-- 👨‍💻 **Mohit R**: `mohit@skillmap.dev` (B.Tech 2nd Year CSE, Web Dev Path)
-- 🚀 **Alex Rivera**: `student@skillmap.dev` (Final Year, Full Stack Developer Path)
-- 📊 **Sarah Chen**: `sarah.data@skillmap.dev` (3rd Year, Data Science Path)
-
----
-
-## 🎯 Key Capabilities & Formulas
-
-### 1. Automatic Task-Based Progress Tracking
-Every task toggle automatically recalculates progress in real time across the platform:
-$$\text{Progress Percentage} = \left(\frac{\text{Number of Completed Tasks}}{\text{Total Number of Tasks}}\right) \times 100$$
-- Works for both user to-do tasks and learning roadmap tasks.
-- Updates dashboard progress ring, progress bars, and stats without page reload.
-- Safe against zero-task division errors.
-- Fully persisted in the database per authenticated user.
-
-### 2. Milestone Checklist Skill Assessment
-- Replaces manual proficiency input with interactive milestone checklists.
-- 465 curated industry milestones covering all 75 skills.
-- Level Tiers:
-  - `0% – 49%`: Beginner
-  - `50% – 79%`: Intermediate
-  - `80% – 100%`: Advanced
-
-### 3. Clean Single Logout
-- Instant session invalidation in browser storage (`localStorage` and `sessionStorage`).
-- Smooth toast feedback and immediate redirect to login.
-- Unauthenticated users cannot access protected pages.
